@@ -42,3 +42,15 @@ The preference controlling whether an **External change** is loaded automaticall
 
 **File override**:
 A preference for an individual file that takes precedence over the corresponding global preference.
+
+**Text profile**:
+A named editor typography preference for proportional or monospaced text.
+
+**Source view**:
+A presentation of the editable original Markdown text.
+
+**Preview**:
+A rendered presentation of a Markdown **Document**, distinct from its source.
+
+**Split view**:
+A presentation combining the **Source view** and **Preview** of the same **Document**.
