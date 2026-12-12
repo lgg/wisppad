@@ -18,4 +18,4 @@ Open a text file, edit it and save it without unnecessary friction. Prompts, not
 
 Product discovery and visual identity exploration. No application implementation or release yet.
 
-The visual direction and product decisions will be reviewed before implementation.
+Three official icon designs are approved: Classic, Minimal and Flow (working names). Users will be able to switch between them in the app. See [visual identity](docs/branding.md). Remaining visual and product decisions will be reviewed before implementation.
