@@ -34,11 +34,31 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Manual saving is the default (Ctrl+S); show a standard save/discard/cancel prompt when closing a document with unsaved edits unless the user has explicitly chosen a safe session-preserving operation.
 - Optional autosave for existing writable files only, with sensible periodic and focus-loss triggers, debouncing/coalescing and dirty-state checks. Do not save an unchanged file, create an untitled file automatically, repeatedly rewrite identical content or maintain unnecessary file locks. Avoid concurrent duplicate writes.
 - Check writability and access errors; never silently elevate privileges, change file permissions, remove read-only attributes or overwrite a protected file to make saving succeed. A protected file (e.g. hosts) must remain safely viewable, with a clear unobtrusive read-only/save-error indication and no autosave retry storm. Keep unsaved text safe if saving fails or permissions change.
-- External file modification/conflict and exact encoding-preservation behavior remain open for the next block.
+
+## Block 3 — File handling (approved)
+
+### External changes
+
+- Detect changes made to an open file by another application. By default show a compact, styled, non-blocking notification with an explicit reload action, including when there are no unsaved local edits.
+- Global default for clean documents: ask before reloading; optional automatic reload. Allow individual files to override the global policy and reset to inherited defaults.
+- Global default for documents with unsaved edits: ask every time; offer to load the disk version or preserve/save the user's version. Allow an explicit per-file policy to always load the new disk version even when local edits exist. Make clear when configuring that this can discard unsaved edits; retain a recovery draft if recovery is enabled. Never silently overwrite external changes on disk, including through autosave. Recheck conflicts before committing any write; an intentional overwrite requires explicit user authorization, or save to a separate file.
+- Clean and dirty reload policies are distinct. Avoid repeated notifications for the same change; own successful writes must not trigger external-change prompts. Handle external delete, rename, replacement and inaccessible files safely; detailed edge cases remain for technical review.
+
+### Duplicate opens
+
+- By default opening an already-open file activates its existing window/tab. Make this behavior configurable, allowing separate document instances when disabled.
+- Use robust file identity rather than merely comparing raw path strings; duplicate editing must still honor external-change and save-conflict protection.
+
+### Encoding and line endings
+
+- Detect encoding and line ending style automatically where possible; preserve the original encoding, BOM and line endings, including mixed endings on unedited content. Opening and saving without modifications must not damage the original bytes.
+- New document defaults: UTF-8 without BOM and CRLF, configurable. Support convenient manual encoding and LF/CRLF selection via status bar/menu, comparable in accessibility to Notepad++.
+- Distinguish reopening/interpreting bytes with another encoding from converting and saving to another encoding. Never silently perform lossy conversion; surface ambiguous detection or unrepresentable characters and offer safe alternatives.
+- Exact supported encoding list, handling of binary/very large files and save integrity are for technical review.
 
 ## Open decisions
 
-- File identity, external modification conflicts, encoding and save integrity; precise lifecycle edge cases.
+- Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
 - Core editing functionality, optional features, settings, integration, performance, compatibility, testing and release.
 - Detailed visual design is a separate explicit review: interface references, layout, themes, styling and interactions must be approved before implementation. Do not equate behavioral agreement with visual approval.
 

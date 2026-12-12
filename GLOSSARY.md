@@ -33,3 +33,12 @@ Locally retained unsaved document content intended for recovery after unexpected
 
 **Autosave**:
 Optional saving of changed content to an existing file without an explicit manual save action, distinct from a **Recovery draft**.
+
+**External change**:
+A modification to a file on disk that did not originate from the current **Document**.
+
+**Reload policy**:
+The preference controlling whether an **External change** is loaded automatically or after user confirmation, separately for documents with and without unsaved changes.
+
+**File override**:
+A preference for an individual file that takes precedence over the corresponding global preference.
