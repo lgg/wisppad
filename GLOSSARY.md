@@ -21,3 +21,15 @@ The remembered size, screen position and monitor of a window associated with a p
 
 **Window layout**:
 The arrangement of editor windows and their associated documents.
+
+**Session**:
+A collection of open **Documents**, their tabs and **Window layout** at a given point in time.
+
+**Preserved session**:
+A **Session** explicitly retained for restoration after a deliberate application exit.
+
+**Recovery draft**:
+Locally retained unsaved document content intended for recovery after unexpected termination, separate from the original file.
+
+**Autosave**:
+Optional saving of changed content to an existing file without an explicit manual save action, distinct from a **Recovery draft**.
