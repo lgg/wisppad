@@ -56,21 +56,31 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Distinguish reopening/interpreting bytes with another encoding from converting and saving to another encoding. Never silently perform lossy conversion; surface ambiguous detection or unrepresentable characters and offer safe alternatives.
 - Exact supported encoding list, handling of binary/very large files and save integrity are for technical review.
 
-## Block 4 — Editing tools (approved, with format clarification pending)
+## Block 4 — Editing tools (approved)
 
 - Include the classic Windows Notepad baseline: new/open/save/save as/exit, cut/copy/paste/delete/select all, keyboard and mouse selection/navigation, undo/redo with multiple levels, find/find next/find previous/replace, go to line, word wrap, optional line numbers, zoom via Ctrl+mouse wheel and keyboard/menu with reset, F5 insert date/time, status bar and its visibility, font selection, system print and page setup (margins, headers/footers). Include normal Windows Unicode/IME and clipboard behavior. Classic baseline does not imply modern AI or cloud features.
 - All application commands with shortcuts are remappable through settings, with conventional default bindings, conflict detection, reset to defaults and displayed current bindings in menus. Keep standard system text editing and accessibility functional.
 - Additional text operations: duplicate/delete/move lines up/down; change case; trim unnecessary whitespace; remove all spaces as a distinct explicit command; remove empty lines; sort lines with easily selected sort modes; create numbered and unnumbered lists with selectable bullet/prefix (asterisk, dash or user-entered arbitrary literal prefix, including bracketed text). Detailed operation semantics and safety review remain open.
 - JSON formatting on demand, with clear parse failures rather than silently changing invalid text; quickly toggle optional syntax highlighting. Highlighting is not required for normal plain-text opening.
-- Toggleable syntax validation for JSON and the second format referred to by the owner as "EML" (likely YAML/YML in the configuration-file context; confirmation pending). Show errors at the relevant line/column and understandable diagnostics. Do not silently rewrite invalid content. Keep validation distinct from highlighting and formatting.
+- Toggleable syntax validation for JSON and YAML/YML (confirmed in block 5). Show errors at the relevant line/column and understandable diagnostics. Do not silently rewrite invalid content. Keep validation distinct from highlighting and formatting.
 - Markdown has three selectable document-view modes: Source (default), Split (source editor alongside rendered preview), Preview (rendered view only). Switching modes preserves source and unsaved content. Render locally; detailed safety, preview capabilities and defaults to be finalized.
 - Two font profiles: Text (proportional) and Code (monospace). Choose exact default fonts during visual design; allow selection of installed/custom system fonts and adjustable size and line spacing.
 - Keep additional tools in menus/shortcuts and compact contextual controls, not permanent toolbars. Optional expensive processing is lazy and disabled by default unless agreed otherwise.
 
+## Block 5 — Smart editing tools (approved)
+
+- Syntax highlighting has three modes: Off (default), automatic language detection and explicit manual language selection. Support JSON, YAML/YML, TOML, XML, HTML, CSS, JavaScript, TypeScript, Python, Rust, C/C++, PowerShell, Bash, SQL, INI, ENV and Markdown, plus common DevOps/configuration formats including OpenSSH client/server configuration, Docker Compose, Vim configuration (vimrc), Dockerfile and other common configuration conventions where supported by the selected lexer. Recognize conventional basenames and paths (e.g. .ssh/config, ssh_config, sshd_config, compose.yaml, docker-compose.yml, .vimrc, .env) as well as extensions. Docker Compose is a YAML dialect; recognize its identity without promising full semantic schema validation.
+- JSON: opt-in validation, explicit formatting and minification; formatting/minification are undoable and preserve parsed meaning. Pretty-printing cannot reconstruct exact original whitespace after minification; undo must restore the actual prior text.
+- YAML/YML (confirmed, not EML): opt-in syntax validation; XML: opt-in validation and explicit formatting. Where YAML formatting is offered, preserve comments, anchors, tags, ordering and semantics; never silently perform a lossy rewrite. Keep format actions separate from validation and highlighting.
+- Show precise validation errors using unobtrusive underlines, line/column location and a clear explanation on hover or equivalent accessible interaction. Validation is local, opt-in and does not silently edit content. Disable external XML entity resolution and network loading.
+- Search supports regular expressions, case sensitivity, whole words, and match counts; search/replace errors must be understandable. Text transformations include alphabetic and numeric sorting, reverse sorting and duplicate-line removal, in addition to block 4 operations.
+- Text transformations operate on the selected text when present and otherwise the whole document. Each transformation is a single undoable operation (default Ctrl+Z). For structured format operations, reject an invalid/incomplete selection rather than corrupting surrounding content.
+- Optional processing remains lazy, cancellable/bounded on large input, and hidden from the normal plain-text workflow until used; no unnecessary work while disabled.
+
 ## Open decisions
 
 - Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
-- Confirm YAML/YML versus EML validation, search and text transformation details, optional feature scope, settings, integration, performance, compatibility, testing and release.
+- Detailed transformation semantics, settings, integration, performance, compatibility, testing and release.
 - Detailed visual design is a separate explicit review: interface references, layout, themes, styling and interactions must be approved before implementation. Do not equate behavioral agreement with visual approval.
 
 ## Discovery cadence

@@ -54,3 +54,12 @@ A rendered presentation of a Markdown **Document**, distinct from its source.
 
 **Split view**:
 A presentation combining the **Source view** and **Preview** of the same **Document**.
+
+**Highlighting mode**:
+The preference to display a **Document** as plain text, automatically identify its syntax, or use an explicitly chosen syntax.
+
+**Validation**:
+An optional syntax check of a **Document** that reports errors without modifying its content.
+
+**Text transformation**:
+An explicit edit that changes selected text, or the whole **Document** if nothing is selected.
