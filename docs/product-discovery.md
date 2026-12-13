@@ -112,6 +112,13 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Full and minimal presentations remain independent of Solid/Liquid Glass and Dark/Light. The true minimal configuration can hide all optional chrome, including the complete header; no IDE panels. Preserve keyboard access, window movement/resizing and necessary safety indications.
 - Light-theme mockups, typography and detailed UI design remain pending. The saving/session questions proposed in the follow-up chat were not accepted and do not supersede approved blocks 1–6.
 
+## Design block 3 — Theme composition and extensibility (approved architecture requirements)
+
+- Material (Solid / Liquid Glass), color scheme (Light / Dark / System), and per-element visibility are independent preferences. Changing material or scheme must not reset visibility.
+- Liquid Glass rendering must have a separate, selectable backend abstraction: native system Liquid Glass by default on supported Apple platforms when that platform is implemented; on Windows evaluate the multiple native/system and GPU optical rendering approaches already described in design block 1. Exact backend list, defaults, capabilities and fallback behavior remain subject to technical feasibility review.
+- Architect themes from the start as extensible, data-driven definitions rather than hardcoded branches: support future custom themes/material-compatible palettes, semantic colors, font families, font sizes and other typography/layout tokens. Separate theme definitions from rendering backends and visibility preferences, with sensible defaults and fallback for unsupported values. Future user-defined theme loading/editor/sharing is an architectural requirement, not an approved v0.1.0 feature or file-format commitment.
+- Light visual references (Solid Light and Liquid Glass Light, full and fully minimal) are pending owner approval; no exact palette or optics are approved yet.
+
 ## Open decisions
 
 - Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
