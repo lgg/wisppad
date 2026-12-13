@@ -30,6 +30,7 @@ Exactly the same minimal presentation on glass. The visible title in this origin
 
 - No sidebars, project trees, terminal, Git, AI or IDE workspace.
 - Separate color scheme, material and visibility preferences.
+- Independently configure each optional chrome element as Always, On hover or Hidden, including the complete header, logo, app name, filename, menu, tabs, line numbers and status bar. Syntax highlighting remains a separate preference. Parent/child visibility precedence and hover interactions remain to be agreed.
 - Use the three approved icon artworks in assets/branding, not the placeholder wave in these mockups.
 - No hardcoded purple wallpaper; the glass reflects the real backdrop.
 - Preserve move, resize, keyboard access and save/conflict safety even with chrome hidden.
