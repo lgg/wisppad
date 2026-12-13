@@ -97,7 +97,7 @@ Status: discovery in progress. This document records owner-approved decisions, n
 ## Design block 1 — Main editor visual direction (approved with minimal-mode correction)
 
 - Separate the surface family (Solid / Liquid Glass), color scheme (Dark / Light, optionally follow system), and chrome visibility. Do not equate any of these with a different feature set.
-- Solid Dark must be fully opaque pure black (#000000) with slightly softened white text. No graphite editor fill, transparency, wallpaper or colored gradients in Solid mode. Solid Light is the corresponding opaque light direction, to be reviewed separately.
+- Solid Dark must be fully opaque pure black (#000000) with slightly softened white text. No graphite editor fill, transparency, wallpaper or colored gradients in Solid mode. Solid Light is the corresponding fully opaque white direction (#FFFFFF), with soft dark text (#222222), approved in design block 3.
 - Liquid Glass supports dark and light color schemes. Realistic optical depth, backdrop blur and subtle rim/refraction should come from the actual backdrop, not a hardcoded purple wallpaper or decorative color accent. Preserve text contrast.
 - Full editor dark and dark glass references are approved. Full presentation includes only the compact title area, window controls, menus, optional tabs, editor, optional line numbers/syntax highlighting, and slim status bar. No IDE workspace, project tree, Git rail, terminal, AI assistant, outline or persistent secondary tool panels.
 - All optional chrome can be switched off independently, including title/header area, filename, app name and logo. The most minimal presentation is a floating black or glass window containing only the plain text; no header, menus, tabs, gutter, syntax highlighting, status bar or window controls when pointer is outside the hover region. Window controls may appear on hover; retain keyboard/accessibility, move/resize and system window behaviors without content reflow. Necessary unsaved/conflict/error indications must remain discoverable.
@@ -110,14 +110,19 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Each optional editor chrome element has independent visibility preferences: Always, On hover (reveal when the pointer enters its associated region), or Hidden. This applies to the header as a whole, logo, application name, filename, menu, tabs, line numbers and status bar. Window controls retain the previously approved hover-reveal capability. Syntax highlighting is a separate preference (Off, automatic detection, explicit language); it is not hover-revealed.
 - The complete header can be hidden or hover-revealed; individual header items retain their own preferences. Exact parent/child precedence, hover target behavior, reveal timing and accessibility details remain for design review; do not infer them as approved.
 - Full and minimal presentations remain independent of Solid/Liquid Glass and Dark/Light. The true minimal configuration can hide all optional chrome, including the complete header; no IDE panels. Preserve keyboard access, window movement/resizing and necessary safety indications.
-- Light-theme mockups, typography and detailed UI design remain pending. The saving/session questions proposed in the follow-up chat were not accepted and do not supersede approved blocks 1–6.
+- Light-theme mockups were subsequently approved in design block 3; typography and detailed UI design remain pending. The saving/session questions proposed in the follow-up chat were not accepted and do not supersede approved blocks 1–6.
 
 ## Design block 3 — Theme composition and extensibility (approved architecture requirements)
 
 - Material (Solid / Liquid Glass), color scheme (Light / Dark / System), and per-element visibility are independent preferences. Changing material or scheme must not reset visibility.
 - Liquid Glass rendering must have a separate, selectable backend abstraction: native system Liquid Glass by default on supported Apple platforms when that platform is implemented; on Windows evaluate the multiple native/system and GPU optical rendering approaches already described in design block 1. Exact backend list, defaults, capabilities and fallback behavior remain subject to technical feasibility review.
 - Architect themes from the start as extensible, data-driven definitions rather than hardcoded branches: support future custom themes/material-compatible palettes, semantic colors, font families, font sizes and other typography/layout tokens. Separate theme definitions from rendering backends and visibility preferences, with sensible defaults and fallback for unsupported values. Future user-defined theme loading/editor/sharing is an architectural requirement, not an approved v0.1.0 feature or file-format commitment.
-- Light visual references (Solid Light and Liquid Glass Light, full and fully minimal) are pending owner approval; no exact palette or optics are approved yet.
+- Light visual references (Solid Light and Liquid Glass Light, full and fully minimal) are approved. Solid Light uses an opaque white editor with soft dark text; Liquid Glass Light uses neutral translucent optics and actual backdrop-dependent refraction, with legible dark text. The fully minimal state contains only text, without persistent header or other chrome. All four combinations preserve the same layout principles as the dark references. The illustration's placeholder icon is not authoritative. Exact optical parameters and accessibility thresholds remain for technical review.
+
+## Next design frontier (not yet approved)
+
+- Header/child visibility precedence, hover reveal behavior without content reflow, and emergency access to controls in fully minimal mode.
+- Typography defaults, then settings layout, menu structure, and transient UI (find/replace, notifications, dialogs, tray). Review each in focused rounds before technology selection.
 
 ## Open decisions
 
