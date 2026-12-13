@@ -87,6 +87,13 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - External release tracking/updating is preferred initially. Owner mentioned Obtainium; clarify Windows-specific updater recommendation (Updainium is the Windows-oriented candidate previously discussed; Obtainium is Android-oriented).
 - Provide local version/About and GitHub release links; design an optional update-provider seam so later versions can add manual GitHub Releases checks and opt-in background update checks similar to Leaf. Built-in network update checking and automatic downloading/installing are not required for v0.1.0; no updater daemon.
 
+## Block 7 — Performance and architecture (partially approved; design first)
+
+- Native Rust + Win32, a native text editing component and GPU-accelerated glass effects without Electron, Tauri, WebView or mandatory third-party runtimes are the provisional direction, not a final architecture decision. Revisit after approving detailed visual design, with actual feasibility checks.
+- Prioritize fast launch, responsive editing, rational resource use and low idle overhead. Earlier numerical targets are proposals only; establish measurable budgets and representative baseline hardware after design and stack selection.
+- Do not impose an arbitrary document size cap. For large documents, offer automatic lightweight mode that suspends costly highlighting, validation and Markdown preview while retaining practical text viewing/editing within device resources. Thresholds must have sensible measured defaults and be user-configurable without rebuilding. Define thresholds, manual override behavior and safety limits during technical review.
+- Next discovery phase: explicitly review visual references, main editor layout, theme behavior, typography, settings, menus and other UI states in small focused blocks before finalizing technology choices and performance targets.
+
 ## Open decisions
 
 - Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
