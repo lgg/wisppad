@@ -33,6 +33,6 @@ Original PNGs (1254 × 1254) are identified by their SHA-256 hashes:
 - minimal.png: `7b84e11cca31df946905f20c531c76d5e06a68f1d8cc6efc561e2b96c1685744`
 - flow.png: `7bd7a48a52345f4b487af7f52f91eb9f31eb10e3a2aa0d9ef9aeb79b238d1829`
 
-The PNG/ICO bundle is prepared in the design conversation; binary assets still need to be imported into this repository. The existing icon-concept-01.svg is historical only.
+Original PNGs are now stored in this directory: [Classic](../assets/branding/classic.png), [Minimal](../assets/branding/minimal.png), [Flow](../assets/branding/flow.png). Generate and verify multi-resolution ICOs for release; the existing icon-concept-01.svg is historical only.
 
-Light, Dark and Liquid Glass interface design remains to be reviewed. No application implementation yet.
+The dark full-editor visual direction is approved; the minimal layout must additionally support a completely hidden title area. See [visual design references](design/README.md). Light variants and settings remain to be reviewed. No application implementation yet.
