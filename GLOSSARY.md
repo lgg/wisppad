@@ -69,3 +69,15 @@ The chosen location for WispPad's settings and local state: Portable, Standard o
 
 **Portable distribution**:
 A WispPad release that runs without an installer, independent of the selected **Storage mode**.
+
+**Surface family**:
+The editor's visual material, Solid or Liquid Glass, independent of its color scheme and interface visibility.
+
+**Color scheme**:
+The light or dark appearance of the editor, independent of its **Surface family**.
+
+**Chrome element**:
+An optional non-document interface element surrounding or accompanying the editor, such as a header, menu, tab strip, line numbers or status bar.
+
+**Visibility mode**:
+The preference for a **Chrome element** to remain visible, appear on hover or remain hidden.
