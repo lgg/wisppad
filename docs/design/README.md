@@ -26,6 +26,15 @@ The true minimal setting hides the entire header as well as all other optional c
 
 Exactly the same minimal presentation on glass. The visible title in this original reference is not part of the final fully hidden state.
 
+## Light variants — approved
+
+- Solid Light Full: opaque white editor (#FFFFFF), softened dark text (#222222), same compact chrome as Solid Dark Full.
+- Solid Light Minimal: same opaque material, only editable text, no persistent header or chrome.
+- Liquid Glass Light Full: same full layout with neutral light translucent glass, subtle rim and backdrop-dependent optics; retain contrast.
+- Liquid Glass Light Minimal: same glass material, text only with no persistent chrome.
+
+The owner approved the four light variants in the design discussion. Their generated comparison image has not yet been added to this repository. The approved branding artwork remains authoritative, not the mockup placeholder.
+
 ## Non-negotiable constraints
 
 - No sidebars, project trees, terminal, Git, AI or IDE workspace.
@@ -34,4 +43,4 @@ Exactly the same minimal presentation on glass. The visible title in this origin
 - Use the three approved icon artworks in assets/branding, not the placeholder wave in these mockups.
 - No hardcoded purple wallpaper; the glass reflects the real backdrop.
 - Preserve move, resize, keyboard access and save/conflict safety even with chrome hidden.
-- Light variants, detailed settings and typography are pending review. These are static visual references, not verified implementations.
+- Detailed settings, typography and hover interactions are pending review. These are static visual references, not verified implementations.
