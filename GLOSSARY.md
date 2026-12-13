@@ -81,3 +81,12 @@ An optional non-document interface element surrounding or accompanying the edito
 
 **Visibility mode**:
 The preference for a **Chrome element** to remain visible, appear on hover or remain hidden.
+
+**Rendering backend**:
+A selectable way of rendering a visual material on a supported platform.
+
+**Theme definition**:
+A named collection of appearance values, including colors, typography and spacing, independent of interface visibility and rendering backend.
+
+**Visibility preset**:
+A named combination of visibility modes for chrome elements, such as Full or Minimal, independent of visual material and color scheme.
