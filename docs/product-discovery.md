@@ -105,6 +105,13 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Platform roadmap: v0.1.0 Windows x64 portable ZIP only. Next target macOS with native system Liquid Glass on supported OS versions and native opaque presentation; later Ubuntu/Linux (architecture-ready only). Do not build, release or prematurely design other platforms in the Windows milestone.
 - Windows architecture must evaluate pluggable native/system backdrops (OS-dependent acrylic/backdrop options) and a true GPU-based optical glass renderer inspired by the owner's LiquidGlassPro fork for Flow Launcher. Inspect its actual implementation, license, performance and capture constraints during stack selection; reuse only where justified. Avoid unnecessary dependency on Flow Launcher/WPF. Graceful fallback, actual hardware measurements and motion/idle performance are technical review topics. No promise of native Apple Liquid Glass on Windows or of a measured frame rate yet.
 
+## Design block 2 — Independent visibility modes (approved)
+
+- Each optional editor chrome element has independent visibility preferences: Always, On hover (reveal when the pointer enters its associated region), or Hidden. This applies to the header as a whole, logo, application name, filename, menu, tabs, line numbers and status bar. Window controls retain the previously approved hover-reveal capability. Syntax highlighting is a separate preference (Off, automatic detection, explicit language); it is not hover-revealed.
+- The complete header can be hidden or hover-revealed; individual header items retain their own preferences. Exact parent/child precedence, hover target behavior, reveal timing and accessibility details remain for design review; do not infer them as approved.
+- Full and minimal presentations remain independent of Solid/Liquid Glass and Dark/Light. The true minimal configuration can hide all optional chrome, including the complete header; no IDE panels. Preserve keyboard access, window movement/resizing and necessary safety indications.
+- Light-theme mockups, typography and detailed UI design remain pending. The saving/session questions proposed in the follow-up chat were not accepted and do not supersede approved blocks 1–6.
+
 ## Open decisions
 
 - Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
