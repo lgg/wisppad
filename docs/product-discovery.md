@@ -77,10 +77,20 @@ Status: discovery in progress. This document records owner-approved decisions, n
 - Text transformations operate on the selected text when present and otherwise the whole document. Each transformation is a single undoable operation (default Ctrl+Z). For structured format operations, reject an invalid/incomplete selection rather than corrupting surrounding content.
 - Optional processing remains lazy, cancellable/bounded on large input, and hidden from the normal plain-text workflow until used; no unnecessary work while disabled.
 
+## Block 6 — Settings storage, Windows integration and distribution (approved)
+
+- Storage modes: Portable (settings/cache beside executable), Standard (per-user AppData), Custom (user-selected directory). All modes available regardless of distribution format and switchable later. Portable ZIP recommends Portable on first launch; a potential future installer recommends Standard. First-run storage chooser only once, not a recurring welcome screen. If a location is inaccessible, offer a safe writable alternative; never silently lose settings or recovery data.
+- Support importing, exporting and resetting settings. Changing storage location must safely migrate settings and relevant recovery/session data, validate permissions, preserve the old data on failure, and avoid competing instances writing to different locations. Exact bootstrap locator, data retention and migration semantics remain for technical review.
+- Opt-in reversible Windows integration: Explorer context menu Open in WispPad, registration as a candidate for text file associations/default-app selection through Windows, desktop and Start menu shortcuts. Never take over associations silently, require elevation unnecessarily or remove unrelated registry entries/shortcuts. Handle moved portable executables and cleanup.
+- CLI/deep-link extensibility from block 1 remains a future architectural seam.
+- First release and initial CI: Windows x64 portable ZIP only, distributed through GitHub Releases. No installer, other OS/architecture build or mandatory installation in this phase. Future installer must not hard-code storage mode.
+- External release tracking/updating is preferred initially. Owner mentioned Obtainium; clarify Windows-specific updater recommendation (Updainium is the Windows-oriented candidate previously discussed; Obtainium is Android-oriented).
+- Provide local version/About and GitHub release links; design an optional update-provider seam so later versions can add manual GitHub Releases checks and opt-in background update checks similar to Leaf. Built-in network update checking and automatic downloading/installing are not required for v0.1.0; no updater daemon.
+
 ## Open decisions
 
 - Technical file identity, conflict edge cases, supported encodings, save integrity and precise lifecycle edge cases.
-- Detailed transformation semantics, settings, integration, performance, compatibility, testing and release.
+- Detailed transformation semantics, storage migration edge cases, updater naming, performance, compatibility, testing and release.
 - Detailed visual design is a separate explicit review: interface references, layout, themes, styling and interactions must be approved before implementation. Do not equate behavioral agreement with visual approval.
 
 ## Discovery cadence

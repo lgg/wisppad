@@ -63,3 +63,9 @@ An optional syntax check of a **Document** that reports errors without modifying
 
 **Text transformation**:
 An explicit edit that changes selected text, or the whole **Document** if nothing is selected.
+
+**Storage mode**:
+The chosen location for WispPad's settings and local state: Portable, Standard or Custom.
+
+**Portable distribution**:
+A WispPad release that runs without an installer, independent of the selected **Storage mode**.
